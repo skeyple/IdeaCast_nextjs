@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --experimental-https -p 443 -H lh.skeyple.ru",
     "build": "next build",
-    "start": "next start --experimental-https -p 443 -H lh.skeyple.ru",
+    "start": "next start",
     "postbuild": "xcopy /E /I /Y /Q .next\\static .next\\standalone\\.next\\static && xcopy /E /I /Y /Q public .next\\standalone\\public"
   },
   "dependencies": {
