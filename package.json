@@ -5,9 +5,8 @@
   "scripts": {
     "dev": "next dev --experimental-https -p 443 -H lh.skeyple.ru",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "postbuild": "xcopy /E /I /Y .next\\static .next\\standalone\\.next\\static && xcopy /E /I /Y public .next\\standalone\\public"
+    "start": "next start --experimental-https -p 443 -H lh.skeyple.ru",
+    "postbuild": "xcopy /E /I /Y /Q .next\\static .next\\standalone\\.next\\static && xcopy /E /I /Y /Q public .next\\standalone\\public"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -27,5 +26,11 @@
     "sass": "^1.100.0",
     "sharp": "^0.35.0",
     "typescript": "^5"
-  }
+  },
+  "browserslist": [
+    "> 0.5%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
 }
