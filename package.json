@@ -1,0 +1,31 @@
+{
+  "name": "ideacast_next",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --experimental-https -p 443 -H lh.skeyple.ru",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "postbuild": "xcopy /E /I /Y .next\\static .next\\standalone\\.next\\static && xcopy /E /I /Y public .next\\standalone\\public"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.40.0",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "glob": "^13.0.6",
+    "postcss-url": "^10.1.4",
+    "sass": "^1.100.0",
+    "sharp": "^0.35.0",
+    "typescript": "^5"
+  }
+}

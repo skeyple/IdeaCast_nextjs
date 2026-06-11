@@ -1,0 +1,23 @@
+.footer {
+  padding: 2rem $section-px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 30vh;
+
+  .icon {
+    background: url(ispu.png);
+    background-size: cover;
+    background-position: top left;
+    background-repeat: no-repeat;
+    height: 44px;
+    width: 44px;
+    margin-bottom: 5px
+  }
+
+  .text {
+    @include mont(24px, 800);
+    color: #000;
+  }
+}

@@ -1,0 +1,132 @@
+.listWrap {
+	z-index: -1;
+	margin-top: 40px;
+	flex: 1;
+	min-height: 0;
+	margin-right: -40px;
+	margin-bottom: -28px;
+	margin-left: -40px;
+	overflow-y: scroll;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+	scroll-behavior: smooth;
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+	mask-image: linear-gradient(to bottom, transparent 0%, black 15%);
+}
+
+.list {
+	margin-top: 40px;
+	height: 100%;
+	padding: 6px 40px 150px;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+.item {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	border-radius: 50px;
+	padding: 0 22px;
+	height: 90px;
+	cursor: pointer;
+	background: rgba(#210e0e, 0.75);
+	will-change: transform, opacity, filter;
+	transition: background-color 0.2s ease;
+	border: 2px solid transparent;
+
+	&:hover {
+		background: rgba(#210e0e, 0.9);
+	}
+}
+
+.itemActive {
+	border-color: rgba(white, 0.25);
+}
+
+.info {
+	flex: 1;
+	min-width: 0;
+	color: white;
+
+	.titleInfo {
+		font-size: 20px;
+		font-weight: 600;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.descInfo {
+		font-size: 16px;
+		font-weight: 300;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		opacity: 0.55;
+		margin-top: 3px;
+	}
+}
+
+.divider {
+	width: 2px;
+	height: 50%;
+	background-color: rgba(white, 0.35);
+	margin: 0 18px;
+	flex-shrink: 0;
+}
+
+.act {
+	flex-shrink: 0;
+	color: white;
+	text-align: right;
+	min-width: 80px;
+
+	.like {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 6px;
+
+		.cnt {
+			font-size: 18px;
+			font-weight: 600;
+		}
+
+		.likeBtn {
+			background: none;
+			border: none;
+			padding: 0;
+			cursor: pointer;
+			display: flex;
+			align-items: center;
+			transition: color 0.15s ease, transform 0.15s ease;
+			color: white;
+
+			&:hover {
+				transform: scale(1.2);
+			}
+		}
+	}
+
+	.time {
+		font-size: 16px;
+		font-weight: 300;
+		margin-top: 3px;
+		opacity: 0.6;
+	}
+}
+
+.empty {
+	color: rgba(white, 0.35);
+	font-size: 18px;
+	font-weight: 300;
+	text-align: center;
+	padding: 40px 0;
+}

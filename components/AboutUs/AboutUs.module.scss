@@ -1,0 +1,54 @@
+.container {
+  background: #fff;
+  height: 100vh;
+  transition: opacity 0.5s ease-in-out;
+
+  .aboutUs {
+    background-size: cover;
+    background-position: top left;
+    background-repeat: no-repeat;
+    height: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-image: url(./svg/background.svg);
+
+    .icon {
+      background: url(./svg/icon.svg);
+      background-size: cover;
+      height: 518px;
+      width: 625px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .info {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+      .wrap {
+        .ic {
+          background: url(./svg/about_us.svg);
+          background-size: cover;
+          height: 200px;
+          width: 500px;
+          background-position: center;
+          background-repeat: no-repeat;
+        }
+
+        .text {
+          margin-left: 20px;
+          width: 100%;
+          text-align: start;
+          margin-top: 40px;
+          color: black;
+          font-weight: 300;
+          font-size: 20px;
+        }
+      }
+    }
+  }
+}

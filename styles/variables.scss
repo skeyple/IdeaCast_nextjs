@@ -1,0 +1,44 @@
+// ── Colors ──────────────────────────────────────────────────────────────────
+$bg: #fff;
+$surface: #111111;
+$border: #222222;
+$border-mid: #2a2a2a;
+$accent: #e8ff47;
+$text: #000;
+$muted: #000;
+$muted-light: #999999;
+
+// ── Typography ───────────────────────────────────────────────────────────────
+$font: var(--font), sans-serif;
+
+// ── Spacing ───────────────────────────────────────────────────────────────────
+$section-px: 3rem;
+$section-px-mob: 1.5rem;
+$section-py: 7rem;
+
+// ── Breakpoints ───────────────────────────────────────────────────────────────
+$bp-md: 900px;
+$bp-sm: 600px;
+
+// ── Transitions ───────────────────────────────────────────────────────────────
+$ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+// ── Mixins ────────────────────────────────────────────────────────────────────
+@mixin mont($size: 12px, $weight: 300, $spacing: 0px) {
+  font-family: $font;
+  font-size: $size;
+  font-weight: $weight;
+  letter-spacing: $spacing;
+}
+
+@mixin mobile {
+  @media (max-width: #{$bp-md}) {
+    @content;
+  }
+}
+
+@mixin small {
+  @media (max-width: #{$bp-sm}) {
+    @content;
+  }
+}
