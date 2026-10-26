@@ -1,11 +1,8 @@
 [
-  { "code": "KFU", "name": "Kazan Federal University" },
-  { "code": "MSU", "name": "Lomonosov Moscow State University" },
-  { "code": "HSE", "name": "HSE University" },
-  { "code": "ITMO", "name": "ITMO University" },
-  { "code": "SPbU", "name": "Saint Petersburg State University" },
-  { "code": "MIPT", "name": "Moscow Institute of Physics and Technology" },
-  { "code": "RSUH", "name": "Russian State University for the Humanities" },
-  { "code": "TSU", "name": "TSU" },
+  { "code": "ISPU", "name": "Ivanovo State Power Engineering University" },
+  { "code": "IvSU", "name": "Ivanovo State University" },
+  { "code": "ISUCT", "name": "Ivanovo State University of Chemistry and Technology" },
+  { "code": "IvSMA", "name": "Ivanovo State Medical Academy" },
+  { "code": "IvSPU", "name": "Ivanovo State Pedagogical University" },
   { "code": "Other", "name": "Other" }
 ]

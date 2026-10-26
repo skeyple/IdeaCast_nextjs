@@ -19,6 +19,9 @@ const FEATURES = [
   { title: "Pick your level", text: "Filter episodes from A2 to C1 and listen at a speed that suits you.", tone: s.pink },
 ];
 
+// Блок команды пока скрыт
+const SHOW_TEAM = false;
+
 const TEAM = [
   { initial: "M", name: "Maxim", role: "Development", tone: s.tomato, tilt: -2 },
   { initial: "A", name: "Alina", role: "Design", tone: s.pink, tilt: 1.5 },
@@ -28,7 +31,7 @@ const TEAM = [
 
 const WAVE = [14, 28, 40, 22, 48, 30, 18, 44, 26, 36, 16, 32, 42, 20, 12, 30, 24, 38, 18, 28];
 
-export default function Home({ featured }: { featured: Podcast[] }) {
+export default function Home({ featured, stats }: { featured: Podcast[]; stats: { creators: number; episodes: number } | null }) {
   const loop = [...MARQUEE, ...MARQUEE];
 
   return (
@@ -49,18 +52,19 @@ export default function Home({ featured }: { featured: Podcast[] }) {
                 Upload your episode
               </Button>
             </div>
-            <dl className={s.stats}>
-              {[
-                ["120+", "student creators"],
-                ["48", "episodes"],
-                ["6", "universities"],
-              ].map(([n, l]) => (
-                <div key={l}>
-                  <dt>{n}</dt>
-                  <dd>{l}</dd>
-                </div>
-              ))}
-            </dl>
+            {stats && (
+              <dl className={s.stats}>
+                {[
+                  [stats.creators, "student creators"],
+                  [stats.episodes, "episodes"],
+                ].map(([n, l]) => (
+                  <div key={l}>
+                    <dt>{n}</dt>
+                    <dd>{l}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
 
           <div className={s.collage} aria-hidden="true">
@@ -154,21 +158,23 @@ export default function Home({ featured }: { featured: Podcast[] }) {
           )}
         </section>
 
-        <section className={s.team} id="team">
-          <div className={s.teamInner}>
-            <span className={s.handDark}>we are not a company, we are students</span>
-            <h2 className={s.h2}>This site was made by student hands</h2>
-            <ul className={s.people}>
-              {TEAM.map((p) => (
-                <li key={p.name} className={s.person} style={{ transform: `rotate(${p.tilt}deg)` }}>
-                  <span className={`${s.avatar} ${p.tone}`}>{p.initial}</span>
-                  <h3>{p.name}</h3>
-                  <p>{p.role}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {SHOW_TEAM && (
+          <section className={s.team} id="team">
+            <div className={s.teamInner}>
+              <span className={s.handDark}>we are not a company, we are students</span>
+              <h2 className={s.h2}>This site was made by student hands</h2>
+              <ul className={s.people}>
+                {TEAM.map((p) => (
+                  <li key={p.name} className={s.person} style={{ transform: `rotate(${p.tilt}deg)` }}>
+                    <span className={`${s.avatar} ${p.tone}`}>{p.initial}</span>
+                    <h3>{p.name}</h3>
+                    <p>{p.role}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className={s.cta}>
           <span className={s.handDark}>got something to say?</span>

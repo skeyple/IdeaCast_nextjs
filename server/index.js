@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
+import { prisma } from "./db.js";
 import { attachUser, purgeSessions, requireXhr } from "./auth.js";
 import authRouter from "./routes/auth.js";
 import podcastsRouter from "./routes/podcasts.js";
@@ -25,6 +26,15 @@ app.use((_req, res, next) => {
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
 app.use("/api", requireXhr, attachUser);
+// Цифры для главной: авторы с опубликованными выпусками и сами выпуски
+app.get("/api/stats", async (_req, res) => {
+  const where = { status: "published" };
+  const [episodes, creators] = await Promise.all([
+    prisma.podcast.count({ where }),
+    prisma.podcast.findMany({ where: { ...where, userId: { not: null } }, distinct: ["userId"], select: { userId: true } }),
+  ]);
+  res.json({ creators: creators.length, episodes });
+});
 app.use("/api/auth/yandex", yandexRouter);
 app.use("/api/auth/vk", vkRouter);
 app.use("/api/auth", authRouter);

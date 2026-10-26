@@ -16,8 +16,8 @@ import s from "./AuthForm.module.scss";
 
 // Примеры карточек на правой панели (чисто декоративные)
 const SAMPLES: { tone: Tone; level: string; title: string; author: string; university: string }[] = [
-  { tone: "mint", level: "B1", title: "My first internship: scary and awesome", author: "Dmitry Orlov", university: "ITMO" },
-  { tone: "mint", level: "B2", title: "Your first hackathon: what to pack", author: "Roman Lebedev", university: "MIPT" },
+  { tone: "mint", level: "B1", title: "My first internship: scary and awesome", author: "Dmitry Orlov", university: "ISPU" },
+  { tone: "mint", level: "B2", title: "Your first hackathon: what to pack", author: "Roman Lebedev", university: "IvSU" },
 ];
 
 const OAUTH_ERRORS: Record<string, string> = {
