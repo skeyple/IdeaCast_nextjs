@@ -6,6 +6,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  // Синяя вспышка при касании в мобильном Chrome: у кнопок есть свои состояния :active и :focus-visible
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
