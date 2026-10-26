@@ -1,0 +1,34 @@
+.footer {
+  background: $ink;
+  color: $cream;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+
+  @include md {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  font-weight: 600;
+
+  a:hover {
+    color: $sun;
+  }
+}
+
+.note {
+  font-size: 15px;
+  opacity: 0.85;
+}

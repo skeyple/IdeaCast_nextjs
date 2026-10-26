@@ -1,0 +1,224 @@
+.main {
+  @include container;
+  padding-top: 8px;
+  padding-bottom: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.h1 {
+  @include display;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: -0.04em;
+}
+
+.hand {
+  @include hand;
+  font-size: 32px;
+  color: $tomato;
+
+  @include sm {
+    font-size: 24px;
+  }
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tab {
+  padding: 10px 20px;
+  background: $paper;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+
+  &:hover {
+    background: $soft;
+  }
+}
+
+.on,
+.on:hover {
+  background: $sun;
+}
+
+.count {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 4px;
+  padding: 0 6px;
+  background: $ink;
+  color: $cream;
+  border-radius: 999px;
+  font-size: 13px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+
+  @media (max-width: 1100px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include sm {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mineBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.badge {
+  padding: 4px 14px;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  background: $soft;
+}
+
+.published {
+  background: $mint;
+}
+
+.pending {
+  background: $sun;
+}
+
+.delete {
+  background: none;
+  border: 0;
+  color: #c2310f;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.words {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  @include sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.word {
+  @include card(20px, 4px);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px;
+
+  b {
+    @include display;
+    font-size: 20px;
+  }
+}
+
+.ipa {
+  color: $muted;
+  font-size: 15px;
+}
+
+.ru {
+  font-weight: 700;
+  color: $tomato;
+  margin-top: 4px;
+}
+
+.def {
+  color: $muted;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.remove {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  font-size: 18px;
+  padding: 4px 8px;
+}
+
+.empty,
+.gate {
+  @include card(28px, 6px);
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  color: $muted;
+}
+
+.gate .h1 {
+  color: $ink;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.gateActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.muted {
+  color: $muted;
+}
+
+.error {
+  color: #c2310f;
+  font-weight: 600;
+}
+
+.sources {
+  margin-top: 8px;
+  color: $muted;
+  font-size: 14px;
+
+  a {
+    color: $ink;
+    font-weight: 700;
+    text-decoration: underline;
+  }
+}
+
+.barActions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.edit {
+  font-weight: 700;
+  text-decoration: underline;
+}

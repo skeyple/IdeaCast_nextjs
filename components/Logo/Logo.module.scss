@@ -1,0 +1,34 @@
+.logo {
+  @include display;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 24px;
+  font-weight: 800;
+
+  @include sm {
+    font-size: 19px;
+    gap: 8px;
+  }
+}
+
+.light {
+  color: $cream;
+}
+
+.mark {
+  display: inline-flex;
+  flex: none;
+
+  svg {
+    width: 36px;
+    height: 36px;
+  }
+
+  @include sm {
+    svg {
+      width: 30px;
+      height: 30px;
+    }
+  }
+}

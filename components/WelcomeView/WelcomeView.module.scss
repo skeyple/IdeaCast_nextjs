@@ -1,0 +1,88 @@
+.main {
+  @include container;
+  padding-top: 24px;
+  padding-bottom: 100px;
+  display: flex;
+  justify-content: center;
+  min-height: 60vh;
+}
+
+.card {
+  @include card(32px, 8px);
+  width: 100%;
+  max-width: 520px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  align-self: flex-start;
+
+  @include sm {
+    padding: 24px 20px;
+  }
+}
+
+.hand {
+  @include hand;
+  font-size: 30px;
+  color: $tomato;
+}
+
+.title {
+  @include display;
+  font-size: clamp(28px, 4vw, 36px);
+  line-height: 1.15;
+}
+
+.sub {
+  color: $muted;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    font-weight: 600;
+    font-size: 15px;
+  }
+
+  input {
+    width: 100%;
+    height: 56px;
+    padding: 0 20px;
+    background: $paper;
+    border: 2px solid $ink;
+    border-radius: 16px;
+    font-size: 17px;
+
+    &:focus {
+      outline: none;
+      box-shadow: 4px 4px 0 $sun;
+    }
+  }
+}
+
+.email {
+  color: $muted;
+  font-size: 14px;
+}
+
+.error {
+  color: #c2310f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.formError {
+  padding: 12px 16px;
+  background: #fff0eb;
+  border: 2px solid $tomato;
+  border-radius: 14px;
+  color: #c2310f;
+  font-weight: 600;
+  font-size: 15px;
+}

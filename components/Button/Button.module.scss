@@ -1,0 +1,65 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  color: $ink;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  @include shadow(4px);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+  &:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    @include shadow(6px);
+  }
+
+  &:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 $ink;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+.md {
+  padding: 16px 28px;
+  font-size: 18px;
+
+  @include sm {
+    padding: 15px 24px;
+    font-size: 17px;
+  }
+}
+
+.sm {
+  padding: 11px 20px;
+  font-size: 16px;
+}
+
+.primary {
+  background: $tomato;
+}
+
+.sun {
+  background: $sun;
+}
+
+.paper {
+  background: $paper;
+}
+
+.ink {
+  background: $ink;
+  color: $cream;
+}
+
+.full {
+  width: 100%;
+}

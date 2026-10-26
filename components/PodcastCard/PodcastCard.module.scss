@@ -1,0 +1,82 @@
+.card {
+  @include card(28px, 6px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  transition: transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-4px) rotate(-0.4deg);
+  }
+}
+
+// Вся карточка кликабельна; кнопка «Play» поднята над ссылкой
+.link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 28px;
+}
+
+.cover {
+  height: 200px;
+  padding: 12px;
+}
+
+.tags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 6px;
+}
+
+.tag {
+  background: $paper;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.title {
+  @include display;
+  font-size: 18px;
+  line-height: 1.35;
+  padding: 0 4px;
+  min-height: 2.7em;
+}
+
+.author {
+  color: $muted;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 0 4px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.likes,
+.play {
+  position: relative;
+  z-index: 2;
+  background: $pink;
+  border: 2px solid $ink;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.play {
+  background: $sun;
+}

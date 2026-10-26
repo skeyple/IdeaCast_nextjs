@@ -1,0 +1,103 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.label {
+  width: 58px;
+  flex: none;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $muted;
+
+  @include sm {
+    width: 44px;
+    font-size: 12px;
+  }
+}
+
+.wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.scroller {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  // Запас вокруг чипов, чтобы не обрезались обводка и фокус
+  padding: 6px 4px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 24px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  > * {
+    scroll-snap-align: center;
+    user-select: none;
+  }
+}
+
+// Плавное затухание на тех краях, где есть скрытые чипы
+.fadeLeft {
+  mask-image: linear-gradient(to right, transparent 0, #000 36px);
+}
+
+.fadeRight {
+  mask-image: linear-gradient(to left, transparent 0, #000 36px);
+}
+
+.fadeLeft.fadeRight {
+  mask-image: linear-gradient(to right, transparent 0, #000 36px, #000 calc(100% - 36px), transparent 100%);
+}
+
+.arrow {
+  display: none;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  background: $paper;
+  border: 2px solid $ink;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  @include shadow(2px);
+
+  &:hover:not(:disabled) {
+    background: $sun;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: default;
+    box-shadow: none;
+  }
+
+  // Стрелки нужны только там, где есть мышь
+  @media (hover: hover) and (pointer: fine) {
+    display: grid;
+  }
+}

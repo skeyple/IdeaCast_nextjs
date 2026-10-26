@@ -1,0 +1,161 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String   @db.VarChar(80)
+  // Пустой, пока человек, пришедший через Яндекс, не выбрал вуз
+  university   String   @default("") @db.VarChar(40)
+  email        String   @unique @db.VarChar(200)
+  // "!" у тех, кто входит только через Яндекс: под него не подходит ни один пароль
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  yandexId     String?  @unique @map("yandex_id") @db.VarChar(32)
+  vkId         String?  @unique @map("vk_id") @db.VarChar(32)
+  bio          String   @default("") @db.VarChar(300)
+  // Стена: публична ли она и какие разделы видны другим
+  wallPublic   Boolean  @default(true) @map("wall_public")
+  showEpisodes Boolean  @default(true) @map("show_episodes")
+  showSaved    Boolean  @default(false) @map("show_saved")
+  showLiked    Boolean  @default(false) @map("show_liked")
+  showWords    Boolean  @default(false) @map("show_words")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  sessions Session[]
+  podcasts Podcast[]
+  likes    Like[]
+  saves    Saved[]
+  words    UserWord[]
+
+  @@map("users")
+}
+
+// В базе хранится только SHA-256 токена: утечка БД не даёт войти в чужой аккаунт
+model Session {
+  tokenHash String   @id @map("token_hash") @db.Char(64)
+  userId    Int      @map("user_id")
+  expiresAt DateTime @map("expires_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Podcast {
+  id          Int       @id @default(autoincrement())
+  userId      Int?      @map("user_id")
+  title       String    @db.VarChar(120)
+  description String    @default("") @db.VarChar(2000)
+  // Имя и вуз автора копируются в выпуск и обновляются при его редактировании
+  author      String    @db.VarChar(80)
+  university  String    @db.VarChar(40)
+  level       String    @db.VarChar(4)
+  topic       String    @db.VarChar(20)
+  tone        String    @db.VarChar(20)
+  seconds     Int
+  plays       Int       @default(0)
+  // draft | pending | published
+  status      String    @default("draft") @db.VarChar(16)
+  audioFile   String?   @map("audio_file") @db.VarChar(100)
+  coverFile   String?   @map("cover_file") @db.VarChar(100)
+  publishedAt DateTime? @map("published_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user  User?             @relation(fields: [userId], references: [id], onDelete: SetNull)
+  likes Like[]
+  saves Saved[]
+  lines TranscriptLine[]
+  vocab PodcastVocab[]
+
+  @@index([status, publishedAt])
+  @@index([userId])
+  @@map("podcasts")
+}
+
+model Like {
+  userId    Int @map("user_id")
+  podcastId Int @map("podcast_id")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  podcast Podcast @relation(fields: [podcastId], references: [id], onDelete: Cascade)
+
+  @@id([userId, podcastId])
+  @@index([podcastId])
+  @@map("likes")
+}
+
+model Saved {
+  userId    Int @map("user_id")
+  podcastId Int @map("podcast_id")
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  podcast Podcast @relation(fields: [podcastId], references: [id], onDelete: Cascade)
+
+  @@id([userId, podcastId])
+  @@index([podcastId])
+  @@map("saved")
+}
+
+model TranscriptLine {
+  podcastId Int    @map("podcast_id")
+  idx       Int
+  // Начало и (если автор указал таймкоды) конец фразы, секунды
+  t         Float
+  endT      Float? @map("end_t")
+  text      String @db.Text
+  ru        String @db.Text
+
+  podcast Podcast @relation(fields: [podcastId], references: [id], onDelete: Cascade)
+
+  @@id([podcastId, idx])
+  @@map("transcript_lines")
+}
+
+// Общий словарь; слово без учёта регистра (сортировка utf8mb4_0900_ai_ci)
+model Vocab {
+  word       String @id @db.VarChar(40)
+  ipa        String @db.VarChar(40)
+  definition String @db.VarChar(300)
+  ru         String @db.VarChar(100)
+
+  podcasts PodcastVocab[]
+  users    UserWord[]
+
+  @@map("vocab")
+}
+
+// Автор выпуска может задать своё значение слова: общий словарь не перезаписываем
+model PodcastVocab {
+  podcastId  Int     @map("podcast_id")
+  word       String  @db.VarChar(40)
+  ipa        String? @db.VarChar(40)
+  definition String? @db.VarChar(300)
+  ru         String? @db.VarChar(100)
+
+  podcast Podcast @relation(fields: [podcastId], references: [id], onDelete: Cascade)
+  vocab   Vocab   @relation(fields: [word], references: [word], onDelete: Cascade)
+
+  @@id([podcastId, word])
+  @@index([word])
+  @@map("podcast_vocab")
+}
+
+model UserWord {
+  userId    Int      @map("user_id")
+  word      String   @db.VarChar(40)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vocab Vocab @relation(fields: [word], references: [word], onDelete: Cascade)
+
+  @@id([userId, word])
+  @@index([word])
+  @@map("user_words")
+}

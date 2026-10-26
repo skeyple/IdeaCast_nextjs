@@ -1,0 +1,36 @@
+{
+  "name": "new_idea_cast",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "lint": "eslint .",
+    "server": "node --env-file-if-exists=.env --watch server/index.js",
+    "server:start": "node --env-file-if-exists=.env server/index.js",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:studio": "prisma studio",
+    "db:import-sqlite": "node --env-file-if-exists=.env scripts/import-sqlite.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "express": "^5.3.0",
+    "prisma": "^6.19.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "clsx": "^2.1.1",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "next": "16.2.9",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "sass": "^1.100.0",
+    "typescript": "^5"
+  }
+}

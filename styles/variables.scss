@@ -1,0 +1,67 @@
+// Палитра: тёплая «студенческая» — крем, чернила и яркие акценты
+$cream: #fff4e3;
+$paper: #fffbf3;
+$ink: #231a14;
+$muted: #6f5f52;
+$tomato: #ff5a36;
+$sun: #ffc83d;
+$mint: #7fd8b0;
+$lilac: #b9a6ff;
+$pink: #ffb3c7;
+$soft: #e8d9c2;
+
+$bp-md: 900px;
+$bp-sm: 600px;
+
+@mixin md {
+  @media (max-width: $bp-md) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (max-width: $bp-sm) {
+    @content;
+  }
+}
+
+// Жёсткая тень без размытия — фирменный приём
+@mixin shadow($o: 4px) {
+  box-shadow: $o $o 0 $ink;
+}
+
+@mixin card($r: 32px, $o: 6px) {
+  background: $paper;
+  border: 2px solid $ink;
+  border-radius: $r;
+  @include shadow($o);
+}
+
+@mixin display {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@mixin hand {
+  font-family: var(--font-hand), cursive;
+  font-weight: 700;
+}
+
+@mixin container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-left: 80px;
+  padding-right: 80px;
+
+  @media (max-width: 1100px) {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  @include sm {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
