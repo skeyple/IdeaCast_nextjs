@@ -34,7 +34,8 @@ export default function Nav({ variant = "guest" }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const { user, logout } = useAuth();
-  const links = variant === "guest" ? GUEST_LINKS : APP_LINKS;
+  // Вошедший пользователь видит одно и то же меню на любой странице, включая главную
+  const links = user || variant === "app" ? APP_LINKS : GUEST_LINKS;
 
   useEffect(() => {
     if (!menu) return;
@@ -61,7 +62,7 @@ export default function Nav({ variant = "guest" }: Props) {
     <header className={s.header}>
       <div className={s.bar}>
         <Logo />
-        <nav className={s.links} aria-label="Main">
+        <nav className={cn(s.links, user === undefined && variant === "guest" && s.pending)} aria-label="Main">
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={cn(s.link, pathname === l.href && s.active)}>
               {l.label}

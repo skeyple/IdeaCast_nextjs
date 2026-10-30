@@ -20,6 +20,19 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  // Футер всегда прижат к низу, даже если контента мало
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex: none;
 }
 
 h1,
