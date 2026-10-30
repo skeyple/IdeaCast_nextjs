@@ -2,7 +2,7 @@
 
 export type Level = "A2" | "B1" | "B2" | "C1";
 export type Topic = "Study" | "Career" | "Life" | "Tech" | "Creative";
-export type Tone = "tomato" | "mint" | "lilac" | "sun" | "pink";
+export type Tone = "tomato" | "mint" | "lilac" | "sun" | "pink" | "coral" | "wine" | "ink";
 
 export const LEVELS: Level[] = ["A2", "B1", "B2", "C1"];
 export const TOPICS: Topic[] = ["Study", "Career", "Life", "Tech", "Creative"];

@@ -10,8 +10,8 @@ import { api, ApiError, errorMessage } from "@/lib/api";
 import { LEVELS, TOPICS, type Level, type Podcast, type Tone, type Topic } from "@/lib/data";
 import s from "./UploadView.module.scss";
 
-const TONES: Tone[] = ["tomato", "mint", "lilac", "pink"];
-const MAX_MB = 200;
+const TONES: Tone[] = ["tomato", "coral", "sun", "pink", "wine", "ink"];
+const MAX_MB = 60;
 
 const formatSize = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
@@ -96,6 +96,7 @@ export default function UploadView({ editId }: { editId?: number }) {
   const [existing, setExisting] = useState<Podcast | null>(null);
   const [loadError, setLoadError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const fileCardRef = useRef<HTMLDivElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState("");
   const [progress, setProgress] = useState(0);
@@ -225,6 +226,8 @@ export default function UploadView({ editId }: { editId?: number }) {
     const type = MIME[ext] ?? (file?.type || "audio/mpeg");
     setBusy(true);
     setProgress(0);
+    // Кнопка «Publish» внизу формы, а полоса загрузки наверху — показываем её
+    fileCardRef.current?.scrollIntoView({ block: "center" });
     try {
       if (editing) {
         // Новое аудио загружаем первым: длина в body уже от него
@@ -247,6 +250,7 @@ export default function UploadView({ editId }: { editId?: number }) {
         throw e;
       }
       setProgress(100);
+      await new Promise((r) => setTimeout(r, 700));
       setDone({ kind, id: created.id });
     } catch (e) {
       if (e instanceof ApiError && e.fields) setServerFields(e.fields);
@@ -414,7 +418,7 @@ export default function UploadView({ editId }: { editId?: number }) {
             )}
 
             {file && (
-              <div className={s.file}>
+              <div className={s.file} ref={fileCardRef}>
                 <div className={s.fileTop}>
                   <span className={s.note} aria-hidden="true">
                     ♪
@@ -428,9 +432,16 @@ export default function UploadView({ editId }: { editId?: number }) {
                     ✕
                   </button>
                 </div>
-                <div className={s.bar} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
+                <div className={cn(s.bar, busy && s.barBusy)} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}>
                   <i style={{ width: `${progress}%` }} />
                 </div>
+                {busy && (
+                  <p className={s.status} aria-live="polite">
+                    {progress < 100
+                      ? `Uploading to the server… ${formatSize((file.size * progress) / 100)} of ${formatSize(file.size)}`
+                      : "Uploaded — saving your episode…"}
+                  </p>
+                )}
               </div>
             )}
 
@@ -588,7 +599,7 @@ export default function UploadView({ editId }: { editId?: number }) {
                     Save draft
                   </Button>
                   <Button disabled={busy} onClick={() => submit("published")}>
-                    {busy ? "Uploading…" : "Publish"}
+                    {busy ? (file ? `Uploading ${Math.round(progress)}%` : "Saving…") : "Publish"}
                   </Button>
                 </>
               )}

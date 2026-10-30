@@ -207,6 +207,29 @@
   }
 }
 
+// Пока файл уходит на сервер: полоса бежит, под ней — сколько уже отправлено
+.barBusy {
+  height: 14px;
+
+  i {
+    background: repeating-linear-gradient(135deg, $tomato 0 12px, #f0502f 12px 24px);
+    background-size: 34px 34px;
+    animation: stripes 0.8s linear infinite;
+  }
+}
+
+.status {
+  margin-top: 10px;
+  color: $muted;
+  font-size: 14px;
+}
+
+@keyframes stripes {
+  to {
+    background-position: 34px 0;
+  }
+}
+
 .tips {
   background: $lilac;
   border: 1.5px solid $soft;
@@ -335,13 +358,19 @@
   font-weight: 700;
 }
 
-.tomato { background: $tomato; }
-.mint { background: $mint; }
-.lilac { background: $lilac; }
-.pink { background: $pink; }
+// Образцы совпадают с градиентами обложек (Cover.module.scss)
+.tomato { background: linear-gradient(150deg, $tomato 0%, $ox 100%); }
+.coral { background: linear-gradient(150deg, #f07a58 0%, #b02a12 100%); }
+.mint { background: linear-gradient(150deg, #d4583b 0%, $ox 100%); }
+.sun { background: linear-gradient(150deg, #f2b25e 0%, #c0561e 100%); }
+.pink { background: linear-gradient(150deg, $ox5 0%, $ox 100%); }
+.lilac { background: linear-gradient(150deg, $ox7 0%, $ox 100%); }
+.wine { background: linear-gradient(150deg, #8a2a3a 0%, #2a0a10 100%); }
+.ink { background: linear-gradient(150deg, #4a2a2a 0%, $ink 100%); }
 
 .swatchOn {
   border-width: 4px;
+  border-color: $ink;
 }
 
 .toggle {
@@ -382,10 +411,13 @@
 }
 
 .switchOn {
-  background: $mint;
+  background: $tomato;
+  border-color: $tomato;
 
   i {
     transform: translateX(22px);
+    background: #fff;
+    border-color: #fff;
   }
 }
 

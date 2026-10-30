@@ -10,13 +10,13 @@ const router = Router();
 
 export const LEVELS = ["A2", "B1", "B2", "C1"];
 export const TOPICS = ["Study", "Career", "Life", "Tech", "Creative"];
-const TONES = ["tomato", "mint", "lilac", "sun", "pink"];
+const TONES = ["tomato", "mint", "lilac", "sun", "pink", "coral", "wine", "ink"];
 const SORTS = {
   new: [{ publishedAt: "desc" }, { id: "desc" }],
   popular: [{ plays: "desc" }, { id: "asc" }],
   liked: [{ likes: { _count: "desc" } }, { id: "asc" }],
 };
-const MAX_AUDIO = 200 * 1024 * 1024;
+const MAX_AUDIO = 60 * 1024 * 1024;
 const AUTO_PUBLISH = (process.env.AUTO_PUBLISH ?? "true") !== "false";
 
 // ---------- выборки ----------
@@ -408,7 +408,7 @@ router.put("/:id/audio", requireUser, async (req, res) => {
   const name = await receiveFile(req, {
     types: AUDIO_TYPES,
     max: MAX_AUDIO,
-    maxLabel: "200 MB",
+    maxLabel: "60 MB",
     sniff: sniffAudio,
     prefix: req.pid,
     typeError: "Please upload an MP3, WAV or M4A file",

@@ -171,9 +171,12 @@
 }
 
 .switchOn {
-  background: $mint;
+  background: $tomato;
+  border-color: $tomato;
 
   i {
     transform: translateX(24px);
+    background: #fff;
+    border-color: #fff;
   }
 }
