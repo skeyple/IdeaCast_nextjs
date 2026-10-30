@@ -388,7 +388,7 @@ export default function UploadView({ editId }: { editId?: number }) {
               </span>
               <h2>{existing?.hasAudio ? "Replace the audio (optional)" : "Drop your audio here"}</h2>
               <p>MP3, WAV or M4A · up to {MAX_MB} MB</p>
-              <Button variant="paper" onClick={() => inputRef.current?.click()}>
+              <Button variant="sun" onClick={() => inputRef.current?.click()}>
                 Choose a file
               </Button>
               <input ref={inputRef} type="file" accept="audio/*,.mp3,.wav,.m4a" hidden onChange={(e) => pick(e.target.files?.[0])} />

@@ -39,7 +39,7 @@
 .tab {
   padding: 10px 20px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
   font-size: 16px;
@@ -51,7 +51,9 @@
 
 .on,
 .on:hover {
-  background: $sun;
+  background: $tomato;
+  border-color: $tomato;
+  color: #fff;
 }
 
 .count {
@@ -96,7 +98,7 @@
 
 .badge {
   padding: 4px 14px;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
   font-size: 14px;

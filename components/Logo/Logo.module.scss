@@ -1,13 +1,16 @@
 .logo {
+  flex: none;
+  white-space: nowrap;
   @include display;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 24px;
-  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 
   @include sm {
-    font-size: 19px;
+    font-size: 16px;
     gap: 8px;
   }
 }
@@ -21,14 +24,14 @@
   flex: none;
 
   svg {
-    width: 36px;
-    height: 36px;
+    width: auto;
+    height: 22px;
   }
 
   @include sm {
     svg {
-      width: 30px;
-      height: 30px;
+      width: auto;
+      height: 18px;
     }
   }
 }

@@ -16,8 +16,9 @@ interface Props {
 
 const GUEST_LINKS = [
   { href: "/podcasts", label: "Podcasts" },
-  { href: "/#how", label: "How it works" },
-  { href: "/#team", label: "Team" },
+  { href: "/#idea", label: "The idea" },
+  { href: "/#about", label: "About us" },
+  { href: "/#support", label: "Support" },
 ];
 
 const APP_LINKS = [
@@ -140,19 +141,19 @@ export default function Nav({ variant = "guest" }: Props) {
                   <Button href="/upload" variant="sun" full>
                     + Upload an episode
                   </Button>
-                  <Button href={`/u/${user.id}`} variant="paper" full>
+                  <Button href={`/u/${user.id}`} variant="light" full>
                     My profile
                   </Button>
-                  <Button href="/settings" variant="paper" full>
+                  <Button href="/settings" variant="light" full>
                     Settings
                   </Button>
-                  <Button variant="paper" full onClick={signOut}>
+                  <Button variant="light" full onClick={signOut}>
                     Log out
                   </Button>
                 </>
               ) : (
                 <>
-                  <Button href="/login" variant="paper" full>
+                  <Button href="/login" variant="light" full>
                     Log in
                   </Button>
                   <Button href="/register" variant="sun" full>

@@ -18,9 +18,20 @@ const nextConfig: NextConfig = {
     ? {}
     : {
         async rewrites() {
-          return [{ source: "/api/:path*", destination: `${process.env.API_URL ?? "http://127.0.0.1:4000"}/api/:path*` }];
+          return {
+            // Как и на сервере: любой /u/:id и /podcasts/:id отдаёт страницу-заготовку с id = 0, настоящий id берётся из адреса
+            beforeFiles: [
+              { source: "/u/:id(\\d+)", destination: "/u/0" },
+              { source: "/podcasts/:id(\\d+)", destination: "/podcasts/0" },
+              { source: "/podcasts/:id(\\d+)/edit", destination: "/podcasts/0/edit" },
+            ],
+            afterFiles: [{ source: "/api/:path*", destination: `${process.env.API_URL ?? "http://127.0.0.1:4000"}/api/:path*` }],
+            fallback: [],
+          };
         },
       }),
+  // Dev-ресурсы Next отдаёт только разрешённым хостам; без этого на 127.0.0.1 не гидратируется JS
+  allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
   reactStrictMode: true,
 };

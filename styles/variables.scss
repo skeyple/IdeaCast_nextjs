@@ -1,14 +1,18 @@
-// Палитра: тёплая «студенческая» — крем, чернила и яркие акценты
-$cream: #fff4e3;
-$paper: #fffbf3;
-$ink: #231a14;
-$muted: #6f5f52;
-$tomato: #ff5a36;
-$sun: #ffc83d;
-$mint: #7fd8b0;
-$lilac: #b9a6ff;
-$pink: #ffb3c7;
-$soft: #e8d9c2;
+// Палитра: кирпично-красный и бордовый, белая «бумага» и красный маркер
+$cream: #ffffff;
+$paper: #fbf5f1;
+$ink: #210e0e;
+$muted: #7b5a5a;
+$tomato: #e22a0a;
+$sun: #f2a58b;
+$mint: #f6ddd3;
+$lilac: #efc9bc;
+$pink: #fbe6dd;
+$soft: #ecd9d2;
+$ox: #561616;
+$ox7: #763535;
+$ox5: #9f5959;
+$grid: #f4f8fd;
 
 $bp-md: 900px;
 $bp-sm: 600px;
@@ -25,35 +29,39 @@ $bp-sm: 600px;
   }
 }
 
-// Жёсткая тень без размытия — фирменный приём
+// Фирменный градиент: терракотовая стена → бордовый
+@mixin brick {
+  background: linear-gradient(150deg, #e0532f 0%, #b02a12 45%, $ox 100%);
+}
+
+// Тени без жёсткого смещения; параметр оставлен для совместимости
 @mixin shadow($o: 4px) {
-  box-shadow: $o $o 0 $ink;
+  box-shadow: none;
 }
 
 @mixin card($r: 32px, $o: 6px) {
-  background: $paper;
-  border: 2px solid $ink;
+  background: #fff;
+  border: 1.5px solid $soft;
   border-radius: $r;
-  @include shadow($o);
 }
 
 @mixin display {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 @mixin hand {
   font-family: var(--font-hand), cursive;
-  font-weight: 700;
+  font-weight: 400;
 }
 
 @mixin container {
   width: 100%;
   max-width: 1440px;
   margin: 0 auto;
-  padding-left: 80px;
-  padding-right: 80px;
+  padding-left: 64px;
+  padding-right: 64px;
 
   @media (max-width: 1100px) {
     padding-left: 40px;

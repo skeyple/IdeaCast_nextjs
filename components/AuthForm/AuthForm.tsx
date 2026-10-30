@@ -211,10 +211,10 @@ export default function AuthForm({ mode }: { mode: "login" | "register" }) {
           </p>
         </div>
         <div className={s.faces}>
-          <span style={{ background: "#ff5a36" }} />
-          <span style={{ background: "#ffb3c7" }} />
-          <span style={{ background: "#b9a6ff" }} />
-          <span style={{ background: "#ffc83d" }} />
+          <span style={{ background: "#e22a0a" }} />
+          <span style={{ background: "#d4583b" }} />
+          <span style={{ background: "#9f5959" }} />
+          <span style={{ background: "#f6ddd3" }} />
           <b>120+ students already here</b>
         </div>
       </aside>

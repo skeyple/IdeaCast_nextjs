@@ -1,22 +1,21 @@
 .cover {
   position: relative;
   overflow: hidden;
-  border: 2px solid $ink;
   border-radius: 20px;
   min-height: 120px;
 }
 
-.tomato { background: $tomato; }
-.mint { background: $mint; }
-.lilac { background: $lilac; }
-.sun { background: $sun; }
-.pink { background: $pink; }
+// Кирпичные градиенты вместо цветных заливок
+.tomato { background: linear-gradient(150deg, $tomato 0%, $ox 100%); }
+.mint { background: linear-gradient(150deg, #d4583b 0%, $ox 100%); }
+.lilac { background: linear-gradient(150deg, $ox7 0%, $ox 100%); }
+.sun { background: linear-gradient(150deg, #b8321a 0%, $ox 100%); }
+.pink { background: linear-gradient(150deg, $ox5 0%, $ox 100%); }
 
 .ringBig,
 .ringSmall {
   position: absolute;
   border-radius: 50%;
-  border: 2px solid $ink;
 }
 
 .ringBig {
@@ -24,7 +23,7 @@
   aspect-ratio: 1;
   right: -8%;
   bottom: -26%;
-  background: rgba($cream, 0.55);
+  background: rgba(#fff, 0.12);
 }
 
 .ringSmall {
@@ -32,11 +31,7 @@
   aspect-ratio: 1;
   right: 10%;
   bottom: 8%;
-  background: $sun;
-}
-
-.sun .ringSmall {
-  background: $tomato;
+  background: #fff;
 }
 
 .image {

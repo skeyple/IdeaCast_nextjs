@@ -65,7 +65,7 @@
     height: 56px;
     padding: 0 20px;
     background: $paper;
-    border: 2px solid $ink;
+    border: 1.5px solid $soft;
     border-radius: 16px;
     font-size: 17px;
 
@@ -75,7 +75,7 @@
 
     &:focus {
       outline: none;
-      box-shadow: 4px 4px 0 $sun;
+      border-color: $tomato;
     }
   }
 }
@@ -151,7 +151,7 @@
     height: 24px;
     flex: none;
     background: $paper;
-    border: 2px solid $ink;
+    border: 1.5px solid $soft;
     border-radius: 6px;
     font-size: 14px;
     font-weight: 700;
@@ -198,7 +198,7 @@
   justify-content: center;
   gap: 28px;
   padding: 56px;
-  border-left: 2px solid $ink;
+  color: #fff;
   overflow: hidden;
 
   @include md {
@@ -207,11 +207,11 @@
 }
 
 .sun {
-  background: $sun;
+  @include brick;
 }
 
 .mint {
-  background: $mint;
+  background: linear-gradient(150deg, #d4583b 0%, #9f2a14 50%, $ox 100%);
 }
 
 .hand {
@@ -227,13 +227,14 @@
 }
 
 .sample {
-  @include card(28px, 8px);
   width: 320px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transform: rotate(-3deg);
+  border-radius: 32px;
+  background: rgba($ink, 0.4);
+  border: 1px solid rgba(#fff, 0.3);
 }
 
 .sampleCover {
@@ -244,12 +245,12 @@
 .sampleTag {
   position: relative;
   z-index: 1;
-  background: $paper;
-  border: 2px solid $ink;
+  background: #fff;
+  color: $tomato;
   border-radius: 999px;
   padding: 3px 12px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .sampleTitle {
@@ -260,7 +261,7 @@
 }
 
 .sampleMeta {
-  color: $muted;
+  opacity: 0.7;
   font-size: 15px;
   padding: 0 4px 4px;
 }
@@ -273,7 +274,7 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 2px solid $ink;
+    border: 2px solid $ox;
     margin-right: -14px;
   }
 

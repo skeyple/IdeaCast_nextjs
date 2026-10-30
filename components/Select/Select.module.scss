@@ -10,7 +10,7 @@
   gap: 12px;
   width: 100%;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   text-align: left;
   font-weight: 700;
   transition: box-shadow 0.12s, background 0.12s;
@@ -22,8 +22,7 @@
   &:focus-visible,
   &.open {
     outline: none;
-    box-shadow: 4px 4px 0 $sun;
-  }
+      }
 
   &[aria-invalid="true"] {
     border-color: $tomato;
@@ -40,8 +39,7 @@
 
   &.open,
   &:focus-visible {
-    box-shadow: 4px 4px 0 $ink;
-    background: $sun;
+        background: $sun;
   }
 }
 

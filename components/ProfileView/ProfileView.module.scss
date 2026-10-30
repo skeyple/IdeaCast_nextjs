@@ -33,7 +33,7 @@
   flex: none;
   border-radius: 50%;
   background: $pink;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   @include display;
   font-size: 40px;
 
@@ -120,7 +120,7 @@
 .vis {
   padding: 4px 12px;
   background: $mint;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
   font-size: 13px;

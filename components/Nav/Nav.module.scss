@@ -28,14 +28,22 @@
 }
 
 .link {
-  font-weight: 600;
-  font-size: 17px;
+  font-weight: 500;
+  font-size: 16px;
   padding: 4px 0;
-  border-bottom: 3px solid transparent;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.15s, color 0.15s;
 
-  &:hover,
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+
   &.active {
-    border-bottom-color: $tomato;
+    color: $tomato;
+    font-weight: 700;
+    text-decoration-color: $tomato;
   }
 }
 
@@ -85,14 +93,14 @@
 
 .menuItem {
   padding: 10px 14px;
-  background: $cream;
-  border: 2px solid $ink;
-  border-radius: 12px;
-  font-weight: 700;
+  background: $paper;
+  border: 1.5px solid $soft;
+  border-radius: 14px;
+  font-weight: 600;
   text-align: left;
 
   &:hover {
-    background: $sun;
+    background: $mint;
   }
 }
 
@@ -109,10 +117,10 @@
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: $pink;
-  border: 2px solid $ink;
+  background: $ox;
+  color: #fff;
   @include display;
-  font-size: 18px;
+  font-size: 15px;
 }
 
 .burger {
@@ -123,9 +131,9 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  background: $sun;
-  border: 2px solid $ink;
-  border-radius: 14px;
+  background: transparent;
+  border: 1.5px solid $ink;
+  border-radius: 50%;
 
   span {
     width: 20px;
@@ -160,12 +168,10 @@
     flex-direction: column;
     gap: 6px;
     z-index: 9;
-    background: $ink;
-    color: $cream;
-    border: 2px solid $ink;
+    background: $ox;
+    color: #fff;
     border-radius: 24px;
-    box-shadow: 6px 6px 0 $sun;
-    padding: 20px;
+        padding: 20px;
     position: absolute;
     // Отступы от краёв экрана такие же, как у контента страницы
     left: 40px;
@@ -184,8 +190,8 @@
 
 .drawerLink {
   @include display;
-  font-size: 20px;
-  padding: 10px 0;
+  font-size: 18px;
+  padding: 12px 0;
   border-bottom: 1px solid rgba($cream, 0.18);
 
   &:hover {

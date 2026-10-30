@@ -55,7 +55,7 @@
   height: 60px;
   padding: 0 24px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   @include shadow(4px);
   font-size: 22px;
@@ -69,11 +69,12 @@
 
     &:focus {
       outline: none;
+      border-color: $tomato;
     }
   }
 
   &:focus-within {
-    box-shadow: 4px 4px 0 $sun;
+    border-color: $tomato;
   }
 }
 
@@ -90,7 +91,7 @@
   flex: none;
   padding: 10px 20px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
   font-size: 16px;
@@ -102,7 +103,9 @@
 
 .on,
 .on:hover {
-  background: $sun;
+  background: $tomato;
+  border-color: $tomato;
+  color: #fff;
 }
 
 .count {
@@ -162,7 +165,7 @@
 .moreBtn {
   padding: 16px 32px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
   font-size: 18px;
@@ -227,9 +230,9 @@
   height: 46px;
   flex: none;
   border-radius: 50%;
-  background: $sun;
+  background: $tomato;
   border: 0;
-  color: $ink;
+  color: #fff;
   font-weight: 700;
 }
 

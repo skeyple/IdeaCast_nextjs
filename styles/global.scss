@@ -16,6 +16,7 @@ body {
   color: $ink;
   font-family: var(--font-body), system-ui, sans-serif;
   font-size: 17px;
+  font-weight: 400;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
@@ -27,6 +28,14 @@ h3,
 h4,
 p {
   margin: 0;
+}
+
+// Display-шрифт (Krona One) бывает только в одном начертании — без искусственного полужирного
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
 }
 
 a {

@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Onest, Unbounded } from "next/font/google";
+import { Caveat_Brush, Krona_One, Montserrat } from "next/font/google";
 import AuthProvider from "@/components/AuthProvider/AuthProvider";
 import "@/styles/global.scss";
 
-const display = Unbounded({ subsets: ["latin"], weight: ["700", "800"], variable: "--font-display" });
-const body = Onest({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-body" });
-const hand = Caveat({ subsets: ["latin"], weight: ["700"], variable: "--font-hand" });
+const display = Krona_One({ subsets: ["latin"], weight: "400", variable: "--font-display" });
+const body = Montserrat({ subsets: ["latin", "cyrillic"], weight: ["300", "400", "500", "600", "700"], variable: "--font-body" });
+const hand = Caveat_Brush({ subsets: ["latin"], weight: "400", variable: "--font-hand" });
 
 export const metadata: Metadata = {
   title: { default: "IdeaCast — podcasts by students, for students", template: "%s · IdeaCast" },
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fff4e3",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

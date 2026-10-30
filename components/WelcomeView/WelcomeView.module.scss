@@ -55,13 +55,13 @@
     height: 56px;
     padding: 0 20px;
     background: $paper;
-    border: 2px solid $ink;
+    border: 1.5px solid $soft;
     border-radius: 16px;
     font-size: 17px;
 
     &:focus {
       outline: none;
-      box-shadow: 4px 4px 0 $sun;
+      border-color: $tomato;
     }
   }
 }

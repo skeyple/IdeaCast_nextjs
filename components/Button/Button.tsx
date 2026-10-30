@@ -3,7 +3,7 @@ import cn from "clsx";
 import s from "./Button.module.scss";
 
 interface Props {
-  variant?: "primary" | "sun" | "paper" | "ink";
+  variant?: "primary" | "sun" | "paper" | "ink" | "light";
   size?: "md" | "sm";
   full?: boolean;
   href?: string;

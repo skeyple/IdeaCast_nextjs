@@ -59,13 +59,13 @@
     width: 100%;
     padding: 0 20px;
     background: $paper;
-    border: 2px solid $ink;
+    border: 1.5px solid $soft;
     border-radius: 16px;
     font-size: 17px;
 
     &:focus {
       outline: none;
-      box-shadow: 4px 4px 0 $sun;
+      border-color: $tomato;
     }
   }
 
@@ -135,7 +135,7 @@
 .strong {
   padding: 16px 20px;
   background: $sun;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 18px;
   margin-bottom: 8px;
 
@@ -150,7 +150,7 @@
   width: 56px;
   height: 32px;
   background: $soft;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   transition: background 0.15s;
 

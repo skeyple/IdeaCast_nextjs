@@ -42,7 +42,7 @@
 .stepChip {
   padding: 8px 20px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
   font-size: 16px;
@@ -50,12 +50,15 @@
 }
 
 .stepOn {
-  background: $sun;
-  color: $ink;
+  background: $ink;
+  border-color: $ink;
+  color: #fff;
 }
 
 .stepNow {
   background: $tomato;
+  border-color: $tomato;
+  color: #fff;
 }
 
 .layout {
@@ -83,9 +86,9 @@
   gap: 14px;
   padding: 56px 32px;
   text-align: center;
-  background: $sun;
-  border: 3px dashed $ink;
-  border-radius: 32px;
+  @include brick;
+  color: #fff;
+  border-radius: 40px;
   transition: background 0.15s, transform 0.15s;
 
   h2 {
@@ -103,7 +106,7 @@
 }
 
 .dragging {
-  background: $mint;
+  filter: brightness(1.12);
   transform: scale(1.01);
 }
 
@@ -113,7 +116,8 @@
   width: 92px;
   height: 92px;
   background: $paper;
-  border: 2px solid $ink;
+  color: $tomato;
+  border: 1.5px solid $soft;
   border-radius: 50%;
   @include shadow(4px);
   @include display;
@@ -153,7 +157,7 @@
   height: 46px;
   flex: none;
   background: $mint;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 12px;
   font-weight: 700;
   font-size: 20px;
@@ -205,7 +209,7 @@
 
 .tips {
   background: $lilac;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 24px;
   padding: 24px;
   display: flex;
@@ -254,7 +258,7 @@
     width: 100%;
     padding: 16px 20px;
     background: $cream;
-    border: 2px solid $ink;
+    border: 1.5px solid $soft;
     border-radius: 16px;
     font-size: 17px;
     resize: vertical;
@@ -265,7 +269,7 @@
 
     &:focus {
       outline: none;
-      box-shadow: 4px 4px 0 $sun;
+      border-color: $tomato;
     }
   }
 }
@@ -300,7 +304,7 @@
 .chip {
   padding: 10px 20px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
   font-size: 16px;
@@ -320,7 +324,7 @@
 .swatch {
   width: 76px;
   height: 76px;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 18px;
 }
 
@@ -347,7 +351,7 @@
   gap: 16px;
   padding: 16px 20px;
   background: $cream;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 18px;
 
   p {
@@ -362,7 +366,7 @@
   flex: none;
   padding: 3px;
   background: $soft;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   display: flex;
   align-items: center;
@@ -372,7 +376,7 @@
     height: 22px;
     border-radius: 50%;
     background: $paper;
-    border: 2px solid $ink;
+    border: 1.5px solid $soft;
     transition: transform 0.15s;
   }
 }
@@ -444,7 +448,7 @@
   gap: 8px;
   padding: 12px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 16px;
 
   input {
@@ -452,13 +456,13 @@
     height: 44px;
     padding: 0 14px;
     background: $cream;
-    border: 2px solid $ink;
+    border: 1.5px solid $soft;
     border-radius: 12px;
     font-size: 15px;
 
     &:focus {
       outline: none;
-      box-shadow: 3px 3px 0 $sun;
+      border-color: $tomato;
     }
   }
 
@@ -486,7 +490,7 @@
   align-self: flex-start;
   padding: 10px 20px;
   background: $paper;
-  border: 2px solid $ink;
+  border: 1.5px solid $soft;
   border-radius: 999px;
   font-weight: 700;
 

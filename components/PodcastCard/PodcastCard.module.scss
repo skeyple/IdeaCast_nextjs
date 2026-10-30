@@ -8,7 +8,8 @@
   transition: transform 0.15s ease;
 
   &:hover {
-    transform: translateY(-4px) rotate(-0.4deg);
+    transform: translateY(-4px);
+    border-color: $ox5;
   }
 }
 
@@ -33,18 +34,19 @@
 }
 
 .tag {
-  background: $paper;
-  border: 2px solid $ink;
+  background: #fff;
+  color: $tomato;
   border-radius: 999px;
   padding: 3px 12px;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .title {
   @include display;
-  font-size: 18px;
-  line-height: 1.35;
+  font-size: 16px;
+  line-height: 1.4;
   padding: 0 4px;
   min-height: 2.7em;
 }
@@ -69,14 +71,14 @@
 .play {
   position: relative;
   z-index: 2;
-  background: $pink;
-  border: 2px solid $ink;
   border-radius: 999px;
   padding: 4px 12px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
+  color: $tomato;
 }
 
 .play {
-  background: $sun;
+  background: $tomato;
+  color: #fff;
 }

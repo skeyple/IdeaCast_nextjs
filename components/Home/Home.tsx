@@ -5,93 +5,98 @@ import PodcastCard from "@/components/PodcastCard/PodcastCard";
 import type { Podcast } from "@/lib/data";
 import s from "./Home.module.scss";
 
-const MARQUEE = ["recorded in the dorm", "edited on a laptop", "no producers", "by students, for students"];
+const MARQUEE = ["listen · read · learn", "student voices", "recorded in the dorm", "by students, for students"];
 
 const STEPS = [
-  { n: "1", tone: s.mint, title: "Sign up", text: "Use your student email or a social account. It takes about a minute." },
-  { n: "2", tone: s.lilac, title: "Upload your audio", text: "Drop a file, add a cover, a level and a transcript. We prepare the page." },
-  { n: "3", tone: s.pink, title: "Get heard", text: "Your episode lands in the catalog. Listeners can like it and save your words." },
+  { n: "01", title: "Sign up", text: "Use your student email or a social account. It takes about a minute." },
+  { n: "02", title: "Upload your audio", text: "Drop a file, add a level and a transcript. We prepare the page." },
+  { n: "03", title: "Get heard", text: "Your episode lands in the catalog. Listeners can like it and save your words." },
 ];
 
-const FEATURES = [
-  { title: "Read along", text: "A transcript that follows the audio. Click any line to jump to it.", tone: s.sun },
-  { title: "Save new words", text: "Tap a highlighted word to see its meaning and add it to your list.", tone: s.mint },
-  { title: "Pick your level", text: "Filter episodes from A2 to C1 and listen at a speed that suits you.", tone: s.pink },
+// Статичный пример карточки на главной: показывает, как выглядят выпуски, но не является списком
+const SAMPLE = [
+  { title: "Studying abroad: ISPU students…", host: "Name Surname", likes: "1.2K", min: "35 min" },
+  { title: "My first internship: scary and awesome", host: "Dmitry Orlov", likes: "860", min: "28 min" },
+  { title: "Your first hackathon: what to pack", host: "Roman Lebedev", likes: "540", min: "22 min" },
 ];
 
-// Блок команды пока скрыт
-const SHOW_TEAM = false;
-
-const TEAM = [
-  { initial: "M", name: "Maxim", role: "Development", tone: s.tomato, tilt: -2 },
-  { initial: "A", name: "Alina", role: "Design", tone: s.pink, tilt: 1.5 },
-  { initial: "I", name: "Ivan", role: "Sound & editing", tone: s.mint, tilt: -1.5 },
-  { initial: "S", name: "Sofia", role: "Editor", tone: s.lilac, tilt: 2 },
+// Ссылки на соцсети: пока пусто — блок ссылок скрыт. Заполнить адресами проекта.
+const SOCIAL: { label: string; href: string }[] = [
+  { label: "VK group", href: "" },
+  { label: "Telegram channel", href: "" },
+  { label: "University website", href: "" },
 ];
 
-const WAVE = [14, 28, 40, 22, 48, 30, 18, 44, 26, 36, 16, 32, 42, 20, 12, 30, 24, 38, 18, 28];
+function Heart() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 21s-7.5-4.6-9.5-9.2C1.3 8.6 3.2 5 6.8 5c2 0 3.5 1.1 5.2 3 1.7-1.9 3.2-3 5.2-3 3.6 0 5.5 3.6 4.3 6.8C19.5 16.4 12 21 12 21z" />
+    </svg>
+  );
+}
 
 export default function Home({ featured, stats }: { featured: Podcast[]; stats: { creators: number; episodes: number } | null }) {
   const loop = [...MARQUEE, ...MARQUEE];
+  const links = SOCIAL.filter((l) => l.href);
 
   return (
     <>
       <Nav variant="guest" />
       <main>
-        <section className={s.hero}>
-          <div className={s.heroText}>
-            <span className={s.note}>✎ made by students</span>
-            <h1 className={s.h1}>Real English podcasts, recorded by students — for students</h1>
-            <p className={s.lead}>
-              Listen to real voices from dorms and campuses, read the transcript, save new words and publish your own
-              episode. No studio. No producers.
-            </p>
-            <div className={s.ctas}>
-              <Button href="/podcasts">Start listening</Button>
-              <Button href="/upload" variant="paper">
-                Upload your episode
-              </Button>
+        <section className={s.heroWrap}>
+          <div className={s.hero}>
+            <span className={s.watermark} aria-hidden="true">
+              IdeaCast
+            </span>
+            <div className={s.heroText}>
+              <span className={s.chip}>ideas worth learning</span>
+              <h1 className={s.h1}>Podcasts recorded by students — for students</h1>
+              <p className={s.lead}>
+                Listen to real English, read the transcript, save new words and record your own episode.
+              </p>
+              <div className={s.ctas}>
+                <Button href="/podcasts" variant="sun">
+                  Listen now
+                </Button>
+                <Button href="/upload" variant="light">
+                  Upload yours
+                </Button>
+              </div>
+              {stats && (
+                <dl className={s.stats}>
+                  {[
+                    [stats.creators, "student creators"],
+                    [stats.episodes, "episodes"],
+                  ].map(([n, l]) => (
+                    <div key={l}>
+                      <dt>{n}</dt>
+                      <dd>{l}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
             </div>
-            {stats && (
-              <dl className={s.stats}>
-                {[
-                  [stats.creators, "student creators"],
-                  [stats.episodes, "episodes"],
-                ].map(([n, l]) => (
-                  <div key={l}>
-                    <dt>{n}</dt>
-                    <dd>{l}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
 
-          <div className={s.collage} aria-hidden="true">
-            <div className={s.player}>
-              <div className={s.cover}>
-                <span />
-                <span />
-                <span />
+            <div className={s.glass} role="img" aria-label="Example of how episodes look in the catalog">
+              <div className={s.glassHead}>
+                <span className={s.glassTitle}>latest episodes</span>
+                <span className={s.example}>example</span>
               </div>
-              <p className={s.playerTitle}>How I survived exam season without losing my mind</p>
-              <p className={s.playerMeta}>Anna · 2nd year · 24 min</p>
-              <div className={s.wave}>
-                {WAVE.map((h, i) => (
-                  <i key={i} style={{ height: h }} className={i < 9 ? s.on : undefined} />
-                ))}
-              </div>
-              <div className={s.playerRow}>
-                <span className={s.playBtn}>▶ Play</span>
-                <span>06:12 / 24:05</span>
-              </div>
-              <span className={s.stickerPink}>
-                made by
-                <br />
-                students
-              </span>
-              <span className={s.stickerMint}>new episode</span>
-              <span className={s.star} />
+              {SAMPLE.map((p, i) => (
+                <div key={p.title} className={`${s.row} ${i === 2 ? s.faded : ""}`} aria-hidden="true">
+                  <div className={s.rowText}>
+                    <b>{p.title}</b>
+                    <span>podcast host — {p.host}</span>
+                  </div>
+                  <div className={s.rowMeta}>
+                    <b>
+                      {p.likes} <Heart />
+                    </b>
+                    <span>{p.min}</span>
+                  </div>
+                </div>
+              ))}
+              <p className={s.caption}>A preview of how episodes look. Open the catalog to find and play real ones.</p>
             </div>
           </div>
         </section>
@@ -99,23 +104,41 @@ export default function Home({ featured, stats }: { featured: Podcast[]; stats: 
         <div className={s.marquee} aria-hidden="true">
           <div className={s.track}>
             {loop.map((t, i) => (
-              <span key={i}>{t} •</span>
+              <span key={i} className={i % 2 ? s.accent : undefined}>
+                {t}
+              </span>
             ))}
             {loop.map((t, i) => (
-              <span key={`b${i}`}>{t} •</span>
+              <span key={`b${i}`} className={i % 2 ? s.accent : undefined}>
+                {t}
+              </span>
             ))}
           </div>
         </div>
 
-        <section className={s.section} id="how">
-          <div className={s.head}>
-            <h2 className={s.h2}>How it works</h2>
-            <span className={s.hand}>just three steps ↓</span>
+        <section className={s.idea} id="idea">
+          <h2 className={s.ideaTitle}>
+            the <em>idea</em> of the project
+          </h2>
+          <div className={s.ideaBody}>
+            <div className={s.chat}>
+              <b>— Hey, did you know?</b>
+              <p>It would be nice to have a platform where students could practice English by talking about different topics.</p>
+              <b>— Yeah, great idea!</b>
+            </div>
+            <p className={s.ideaText}>
+              IdeaCast was made by students for other students to use. We think that learning English is actually fun
+              and really interesting, and we want to show it — one real conversation at a time.
+            </p>
           </div>
+        </section>
+
+        <section className={s.section} id="how">
+          <h2 className={s.h2}>How it works</h2>
           <ol className={s.steps}>
             {STEPS.map((st) => (
               <li key={st.n} className={s.step}>
-                <span className={`${s.num} ${st.tone}`}>{st.n}</span>
+                <span className={s.num}>{st.n}</span>
                 <h3>{st.title}</h3>
                 <p>{st.text}</p>
               </li>
@@ -124,25 +147,8 @@ export default function Home({ featured, stats }: { featured: Podcast[]; stats: 
         </section>
 
         <section className={s.section}>
-          <div className={s.head}>
-            <h2 className={s.h2}>Built for learning English</h2>
-          </div>
-          <div className={s.features}>
-            {FEATURES.map((f) => (
-              <div key={f.title} className={`${s.feature} ${f.tone}`}>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className={s.section}>
-          <div className={`${s.head} ${s.headSplit}`}>
-            <div>
-              <span className={s.hand}>fresh from the guys</span>
-              <h2 className={s.h2}>New episodes</h2>
-            </div>
+          <div className={s.headSplit}>
+            <h2 className={s.h2}>Fresh episodes</h2>
             <Button href="/podcasts" variant="paper" size="sm">
               All podcasts →
             </Button>
@@ -154,39 +160,46 @@ export default function Home({ featured, stats }: { featured: Podcast[]; stats: 
               ))}
             </div>
           ) : (
-            <p className={s.hand}>New episodes are on their way — check back soon.</p>
+            <p className={s.empty}>New episodes are on their way — check back soon.</p>
           )}
         </section>
 
-        {SHOW_TEAM && (
-          <section className={s.team} id="team">
-            <div className={s.teamInner}>
-              <span className={s.handDark}>we are not a company, we are students</span>
-              <h2 className={s.h2}>This site was made by student hands</h2>
-              <ul className={s.people}>
-                {TEAM.map((p) => (
-                  <li key={p.name} className={s.person} style={{ transform: `rotate(${p.tilt}deg)` }}>
-                    <span className={`${s.avatar} ${p.tone}`}>{p.initial}</span>
-                    <h3>{p.name}</h3>
-                    <p>{p.role}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-        )}
-
-        <section className={s.cta}>
-          <span className={s.handDark}>got something to say?</span>
-          <h2 className={s.ctaTitle}>Record an episode — we will publish it</h2>
-          <div className={s.ctas}>
-            <Button href="/upload" variant="sun">
-              Upload a podcast
-            </Button>
-            <Button href="/register" variant="paper">
-              Create an account
-            </Button>
+        <section className={s.about} id="about">
+          <div className={s.aboutArt} aria-hidden="true">
+            <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+              <rect x="44" y="12" width="32" height="56" rx="16" />
+              <path d="M28 52a32 32 0 0 0 64 0M60 84v22M44 106h32" />
+              <path d="M16 20l6 6M104 20l-6 6M10 44h8M102 44h8" />
+            </svg>
           </div>
+          <div className={s.aboutText}>
+            <h2 className={s.aboutTitle}>about us</h2>
+            <p>
+              We are students of Ivanovo universities. We record, edit and publish English podcasts ourselves — so every
+              episode sounds like a real conversation, not a textbook.
+            </p>
+          </div>
+        </section>
+
+        <section className={s.support} id="support">
+          <div className={s.supportRow}>
+            <div className={s.board}>you can support us!</div>
+            <p>
+              Listen to our podcasts, tell your friends about the project, take part in our activities and join our
+              social media.
+            </p>
+          </div>
+          {links.length > 0 && (
+            <ul className={s.links}>
+              {links.map((l) => (
+                <li key={l.label}>
+                  <a href={l.href} target="_blank" rel="noopener noreferrer">
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       </main>
       <Footer />
